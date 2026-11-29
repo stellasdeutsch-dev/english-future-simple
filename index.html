@@ -910,8 +910,115 @@ h1 b,h2 b,h3 b{font-weight:600}
 .two span:last-child{background:#1f1f1f;color:#a8a8a8}
 .two b{font-size:clamp(20px,5vw,26px)}
 .two small{font-size:13px;opacity:.85}
+
+/* ===== v2: real photos of Dias + motion polish ===== */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
+html.gsok{scroll-behavior:auto}
+/* section rhythm */
+.panel{padding:84px 18px 88px}
+@media (min-width:768px){.panel{padding:124px 44px 128px}}
+.sec-h .lead{margin-top:20px}
+/* hero: text + framed rectangular photo */
+.hero{padding-bottom:6px}
+.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "m";justify-items:stretch}
+.htxt{grid-area:t;display:grid;justify-items:center;min-width:0}
+.hph{grid-area:p;position:relative;justify-self:center;width:min(100%,380px);margin:36px 0 0}
+.hfr{padding:10px;border-radius:26px}
+.hclip,.pclip{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:3/4;background:#1d1d1d}
+.hclip img,.pclip img{display:block;width:100%;height:100%;object-fit:cover}
+.hph .hbub{left:calc(47% - 20px);right:auto;top:auto;bottom:calc(56% + 6px);white-space:nowrap}
+.hph .hbub:after{right:auto;left:16px;bottom:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.hmeta{grid-area:m;margin-top:26px}
+.hmeta div{transition:border-color .25s ease,transform .3s var(--eo)}
+.hmeta div:hover{border-color:#8a8a8a;transform:translateY(-3px)}
+@media (min-width:1024px){
+  .hero{padding-bottom:12px}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,430px);grid-template-areas:"t p" "m p";grid-template-rows:auto auto;column-gap:64px;align-content:center;text-align:left;min-height:0;padding:44px 0 34px}
+  .htxt{justify-items:start;align-self:end}
+  .hero h1{max-width:600px}
+  .hero .sub{margin-left:0;max-width:500px}
+  .hero .btns{justify-content:flex-start}
+  .hph{width:100%;margin:0;align-self:center}
+  .hmeta{align-self:start;max-width:none;margin:40px 0 0;padding:0 0 10px}
+}
+/* "how" section: photo instead of cut-out */
+.how .pic{display:block;position:relative;justify-self:center;width:min(100%,400px);height:auto;margin:0;padding:10px;border:1.5px dashed #cfcfcf;border-radius:26px;background:#fff;overflow:visible;transition:border-color .25s ease}
+.how .pic:hover{border-color:#8a8a8a}
+.how .pic .d{background:#141414;opacity:.5}
+.how .pic .pclip{background:#ececec}
+.how .pic img{position:static;transform:none;left:auto;bottom:auto;width:100%;height:100%}
+@media (min-width:1024px){.how .pic{height:auto;background:#fff;border-radius:26px}}
+.pclip img{transition:transform .7s var(--eo)}
+.pic:hover .pclip img,.tph:hover .pclip img,.dau:hover .dph img{transform:scale(1.035)}
+/* author block in the ad: inset 4:3 photo */
+.dau{align-items:center}
+.dau>.dph{aspect-ratio:4/3;margin:10px 10px 0;border-radius:20px;background:#e9e9e9}
+@media (min-width:900px){.dau>.dph{margin:14px 0 14px 14px;align-self:center}}
+/* thanks: framed photo next to the author card */
+.thanks{padding-bottom:88px}
+@media (min-width:768px){.thanks{padding-bottom:128px}}
+.tkx{display:grid;gap:18px;justify-items:center;max-width:860px;margin:30px auto 0}
+.tph{margin:0;width:min(100%,320px)}
+.tph .fr{padding:10px;border-radius:26px;transition:border-color .25s ease}
+.tph:hover .fr{border-color:rgba(255,255,255,.45)}
+.tkx .arow{margin-top:0;width:100%}
+.tkx .auth{flex:1 1 260px;max-width:440px}
+@media (min-width:768px){
+  .tkx{grid-template-columns:300px minmax(0,480px);justify-content:center;align-items:center;gap:32px}
+  .tph{width:100%}
+  .tkx .arow{justify-content:flex-start;flex-wrap:nowrap}
+}
+.auth{padding:16px 18px;transition:transform .3s var(--eo)}
+.auth:hover{transform:translateY(-3px)}
+/* timeline now -> future: arrow head + dots that light up */
+.tl:after{content:"";position:absolute;left:4px;bottom:-3px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #3a3a3a;transition:border-color .35s ease}
+.tl.done:after{border-top-color:var(--gold)}
+@media (min-width:1024px){
+  .tl:after{left:auto;bottom:auto;right:-2px;top:3px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid #3a3a3a;border-right:0}
+  .tl.done:after{border-top-color:transparent;border-left-color:var(--gold)}
+}
+.tp:before{transition:background-color .3s ease}
+.gsok .tp.hit:before{background:var(--gold);animation:tpop .55s var(--eo)}
+@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+/* hover states for cards that had none */
+.tp,.dtc{transition:background-color .25s ease,transform .3s var(--eo)}
+.tp:hover,.dtc:hover{background:#272727;transform:translateY(-3px)}
+.colc{transition:background-color .25s ease,transform .3s var(--eo)}
+.colc:hover{background:#efefee;transform:translateY(-3px)}
+.qc{transition:border-color .25s ease}
+.qc:hover{border-color:#8a8a8a}
+.ex{padding-left:10px;padding-right:10px;margin:0 -8px;border-radius:12px;transition:background-color .2s ease}
+.ex:hover{background:rgba(0,0,0,.035)}
+.dark .ex:hover,.ink .ex:hover{background:rgba(255,255,255,.045)}
+.bub{transition:transform .25s var(--eo)}
+/* press feedback */
+.btn{transition:background-color .2s ease,transform .18s var(--eo),box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.chip:active,.seg button:active,.opt:active,.rca:active,.wacard:active{transform:scale(.97)}
+/* say buttons: speaker -> equalizer while the phrase plays */
+.say{position:relative;transition:background-color .2s ease,color .2s ease,transform .18s var(--eo)}
+.say:active{transform:scale(.9)}
+.say .ic{transition:opacity .25s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1)}
+.say .eq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;opacity:0;transform:scale(.25);transition:opacity .25s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1);pointer-events:none}
+.say .eq i{display:block;width:3px;height:42%;border-radius:2px;background:currentColor;transform:scaleY(.3)}
+.say.on .ic{opacity:0;transform:scale(.25)}
+.say.on .eq{opacity:1;transform:none}
+.say.on .eq i{animation:eqb .8s ease-in-out infinite}
+.say.on .eq i:nth-child(2){animation-duration:.62s;animation-delay:-.2s}
+.say.on .eq i:nth-child(3){animation-duration:.94s;animation-delay:-.45s}
+.say.on .eq i:nth-child(4){animation-duration:.7s;animation-delay:-.1s}
+@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.reduce .say.on .eq i:nth-child(1),.reduce .say.on .eq i:nth-child(4){transform:scaleY(.5)}
+.reduce .say.on .eq i:nth-child(2),.reduce .say.on .eq i:nth-child(3){transform:scaleY(.9)}
+@media (prefers-reduced-motion:reduce){.say.on .eq i:nth-child(1),.say.on .eq i:nth-child(4){transform:scaleY(.5)}.say.on .eq i:nth-child(2),.say.on .eq i:nth-child(3){transform:scaleY(.9)}}
+/* footer on tablets: links get their own row instead of squeezing the brand text */
+@media (min-width:768px) and (max-width:1099px){footer .fr{grid-template-columns:1fr auto}footer .fr .fl{grid-row:2;grid-column:1/-1}}
+/* heading word mask reveal (only with GSAP) */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wd>span{display:inline-block}
 </style>
 <script defer src="assets/gsap-bundle.min.js"></script>
+<script src="media/voice/voice.js?v=19cgpqh"></script>
 </head>
 <body class="has-ad">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -977,6 +1084,7 @@ h1 b,h2 b,h3 b{font-weight:600}
     <nav aria-label="Быстрые ссылки"><a href="#chto">Что это</a><a href="#kak">Как образуется</a><a href="#oshibki">Ошибки</a><a href="#praktika">Упражнения</a><a href="#platforma">Курс</a></nav>
   </div>
   <div class="hero-in">
+    <div class="htxt">
     <h1 id="h1"><span class="hw">Будущее</span> <span class="hw">одним</span> <span class="hw">словом:</span> <b class="hw" lang="en">Future</b> <b class="hw" lang="en">Simple</b> <span class="hw">и&nbsp;will</span></h1>
     <span class="tag rv"><svg class="ic"><use href="#i-cube"/></svg>will + глагол, и ты уже в будущем</span>
     <p class="sub rv">Как сказать по-английски "я помогу", "я позвоню" и "будет холодно". Разбираю как другу: просто, по делу, с озвучкой у каждого примера.</p>
@@ -984,16 +1092,17 @@ h1 b,h2 b,h3 b{font-weight:600}
       <a class="btn" href="#chto">Начать разбор<svg class="ic"><use href="#i-down"/></svg></a>
       <a class="btn ghost" href="#praktika">Сразу к упражнениям</a>
     </div>
-    <div class="people" aria-hidden="true">
-      <img class="man" id="hman" src="media/footerc.webp" alt="" width="455" height="1000">
-      <div class="wom-wrap ppl" id="hwom"><img src="media/peek-rightc.webp" alt="" width="282" height="497"><div class="hbub" lang="en"><b id="cardw">I'll call you.</b><small id="cardr">я позвоню</small></div></div>
     </div>
-  </div>
-  <div class="hmeta">
-    <div><b>1</b>will на все лица</div>
-    <div><b>4</b>случая, когда нужен will</div>
-    <div><b>8</b>ошибок русскоязычных</div>
-    <div><b>10</b>упражнений с разбором</div>
+    <figure class="hph" id="hph">
+      <div class="fr hfr"><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><div class="hclip" id="hclip"><img id="himg" src="media/dias-IMG_8841.webp" alt="Диас в поле жёлтых цветов" width="1200" height="1600" fetchpriority="high"></div></div>
+      <div class="hbub" lang="en" aria-hidden="true"><b id="cardw">I'll call you.</b><small id="cardr">я позвоню</small></div>
+    </figure>
+    <div class="hmeta">
+      <div><b>1</b>will на все лица</div>
+      <div><b>4</b>случая, когда нужен will</div>
+      <div><b>8</b>ошибок русскоязычных</div>
+      <div><b>10</b>упражнений с разбором</div>
+    </div>
   </div>
 </section>
 
@@ -1110,7 +1219,7 @@ h1 b,h2 b,h3 b{font-weight:600}
         <li class="step rv"><b>Сожми в разговоре</b><span lang="en">I'll, you'll, she'll, they'll</span><i class="n">4</i></li>
         <li class="step rv"><b>Скажи вслух</b><span>I'll звучит почти как aisle: "айл".</span><i class="n">5</i></li>
       </ol>
-      <div class="pic rv"><span class="wm l" aria-hidden="true">F</span><span class="wm r" aria-hidden="true">S</span><img src="media/speakerc.webp" alt="Диас, автор гайда" loading="lazy" width="347" height="529"></div>
+      <figure class="pic rv"><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><div class="pclip"><img src="media/dias-IMG_1358.webp" alt="Диас, автор гайда, сидит на скале над морем" loading="lazy" width="1200" height="1600"></div></figure>
     </div>
 
     <div class="tblock dark rv" id="tbl">
@@ -1266,7 +1375,7 @@ When {p:will} {c:they} {r:arrive}?|когда они приедут?
       <h2>will или going to: <b>когда ты решила</b></h2>
       <p class="lead">Будущее одно. А решение бывает принято вчера или прямо сейчас. Английскому это важно. Сначала сцена в кафе.</p>
     </div>
-    <div class="doc rv" id="doc"><div class="ph"><img src="media/bw-coffee.webp" alt="Диас с чашкой капучино" loading="lazy" width="480" height="480"><span class="badge"><svg class="ic"><use href="#i-cup"/></svg></span></div><div class="c2">
+    <div class="doc rv" id="doc"><div class="ph"><img src="media/bw-dias-7055.webp" alt="Диас за столиком в кафе" loading="lazy" width="480" height="480"><span class="badge"><svg class="ic"><use href="#i-cup"/></svg></span></div><div class="c2">
       <div class="bub"><button class="say" data-say="What can I get you?" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button><div><span class="t" lang="en">What can I get you?</span><small>Что вам принести?</small></div></div>
       <div class="bub me bad"><div><span class="t" lang="en">I have a cappuccino.</span><small>Я пью капучино. Обычно. Официант не понял, заказ это или биография.</small></div></div>
       <div class="bub"><div><span class="t" lang="en">So... do you want one?</span><small>Так вам принести?</small></div></div>
@@ -1527,7 +1636,7 @@ When {p:will} {c:they} {r:arrive}?|когда они приедут?
     <p class="honest rv"><svg class="ic"><use href="#i-target"/></svg><span><b>Преподавателя здесь нет.</b> Никто не позвонит и не спросит про домашку. Курс подойдёт, если нужен понятный план: что учить сегодня.</span></p>
 
     <div class="dau rv">
-      <img src="media/dias-study.webp" alt="Диас занимается у окна в Риме, в руке словарь английского" width="960" height="720" loading="lazy">
+      <div class="dph pclip"><img src="media/dias-IMG_2053.webp" alt="Диас занимается у окна в Риме, рядом ноутбук" width="1600" height="1200" loading="lazy"></div>
       <div class="dat">
         <h3>Курс собрал <b>я, Диас</b></h3>
         <p>Вырос в ауле Казыгурт, учился в НИШ, сейчас учусь в Sapienza в Риме. Говорю на английском, итальянском и русском.</p>
@@ -1607,8 +1716,10 @@ When {p:will} {c:they} {r:arrive}?|когда они приедут?
 <section class="panel dark thanks" id="spasibo">
   <div class="wrap">
     <h2 class="rv"><span class="gbx" lang="en"><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i>Thank you</span><br>за просмотр</h2>
-    <div class="arow rv"><div class="auth"><img src="media/author.webp" alt="Диас" width="160" height="160" loading="lazy"><div><b>Разбор сделал я, Диас</b><small>автор Dias English</small><p>Учусь в Риме на программе полностью на английском. Вопрос по теме или по курсу? Напиши, отвечу сам.</p></div></div><a class="wacard" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div>
-    <div class="people" aria-hidden="true"><img class="a" src="media/heroc.webp" alt="" loading="lazy" width="319" height="579"><img class="b" src="media/speakerc.webp" alt="" loading="lazy" width="347" height="529"></div>
+    <div class="tkx">
+    <figure class="tph rv"><div class="fr"><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><i class="d d4"></i><div class="pclip"><img src="media/dias-IMG_0455.webp" alt="Диас вечером в Париже, за спиной Эйфелева башня" width="1200" height="1600" loading="lazy"></div></div></figure>
+    <div class="arow rv"><div class="auth"><div><b>Разбор сделал я, Диас</b><small>автор Dias English</small><p>Учусь в Риме на программе полностью на английском. Вопрос по теме или по курсу? Напиши, отвечу сам.</p></div></div><a class="wacard" href="https://wa.me/message/IX7YNJVXVIL4I1" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a></div>
+    </div>
   </div>
 </section>
 
@@ -1636,7 +1747,11 @@ function plain(s){return s.replace(/\{[rcypqx]:([^}]*)\}/g,'$1')}
 function cap(s){return s.replace(/^((?:\{[rcypqx]:)?)(.)/,function(m,a,b){return a+b.toUpperCase()})}
 function icon(n){return '<svg class="ic"><use href="#i-'+n+'"/></svg>'}
 function esc(t){return t.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}
-function sayBtn(t){return '<button class="say" data-say="'+esc(t)+'" aria-label="Послушать: '+esc(t)+'">'+icon('say')+'</button>'}
+var EQ='<i class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></i>';
+function sayBtn(t){return '<button class="say" data-say="'+esc(t)+'" aria-label="Послушать: '+esc(t)+'">'+icon('say')+EQ+'</button>'}
+function eqAdd(b){if(!b.querySelector('.eq'))b.insertAdjacentHTML('beforeend',EQ)}
+function splitWords(el){var w=D.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,list=[];while(n=w.nextNode())list.push(n);
+  list.forEach(function(t){var parts=t.nodeValue.split(/([ \t\n]+)/),f=D.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^[ \t\n]+$/.test(p)){f.appendChild(D.createTextNode(p));return}var o=D.createElement('span'),i=D.createElement('span');o.className='wd';i.textContent=p;o.appendChild(i);f.appendChild(o)});t.parentNode.replaceChild(f,t)})}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
 function nbsp(root){
   var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,re=/(^|[\s(])([вксуоаияВКСУОАИЯ]|не|ни|на|по|за|из|от|до|же|и|а) (?=\S)/g,list=[];
@@ -1667,7 +1782,7 @@ function say(text,btn){
     W.__tts.calls++;synth.speak(u);
   }catch(e){W.__tts.errors++;if(btn)btn.classList.remove('on')}
 }
-D.addEventListener('click',function(e){var b=e.target.closest('.say');if(b){e.preventDefault();e.stopPropagation();say(b.getAttribute('data-say'),b)}});
+D.addEventListener('click',function(e){var b=e.target.closest('.say');if(b){e.preventDefault();e.stopPropagation();eqAdd(b);say(b.getAttribute('data-say'),b)}});
 
 /* person table */
 var PR=[['I','я','я пойду'],['you','ты, вы','ты пойдёшь'],['he','он','он пойдёт'],['she','она','она пойдёт'],['it','оно, это','это пойдёт, сработает'],['we','мы','мы пойдём'],['they','они','они пойдут']];
@@ -1890,14 +2005,40 @@ function initG(){
   if(reduce||!W.gsap||!W.ScrollTrigger){D.documentElement.classList.add('no-gs');finalStates();return}
   G=gsap;gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
   D.documentElement.classList.add('gsok');
-  gsap.from('#h1 .hw',{opacity:0,y:40,duration:.7,stagger:.07,ease:'power3.out',delay:.1});
-  gsap.from('#hman',{opacity:0,x:-60,duration:1,ease:'power3.out',delay:.3});
-  gsap.from('#hwom',{opacity:0,x:60,duration:1,ease:'power3.out',delay:.45});
-  gsap.from('.hbub',{opacity:0,scale:.6,duration:.5,ease:'back.out(2)',delay:1.1});
+  /* CSS smooth scrolling breaks ScrollTrigger refresh mid-scroll (html.gsok turns it off); anchors scroll smoothly from JS instead */
+  var aT=null;D.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;var id=a.getAttribute('href');if(id.length<2)return;var t=D.getElementById(id.slice(1));if(!t)return;
+    e.preventDefault();aT={el:t,until:Date.now()+2500};goA();if(history.replaceState)history.replaceState(null,'',id)});
+  function goA(){if(!aT)return;W.scrollTo({top:Math.max(0,aT.el.getBoundingClientRect().top+W.scrollY-(D.getElementById('hdr').offsetHeight+12)),behavior:'smooth'})}
+  ScrollTrigger.addEventListener('refresh',function(){if(aT&&Date.now()<aT.until)goA();else aT=null});
+  /* hero: words, copy, framed photo, meta, bubble */
+  var hrv=$$('#top .rv');hrv.forEach(function(el){el.classList.remove('rv')});
+  var htl=gsap.timeline({defaults:{ease:'power3.out'},delay:.05});
+  htl.from('#h1 .hw',{opacity:0,y:40,duration:.75,stagger:.07})
+    .from(hrv,{opacity:0,y:22,duration:.7,stagger:.09,clearProps:'transform,opacity'},'-=.45')
+    .fromTo('#hclip',{clipPath:'inset(100% 0% 0% 0% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.15,ease:'expo.out',clearProps:'clipPath'},.2)
+    .fromTo('#himg',{scale:1.28},{scale:1.08,duration:1.6,ease:'expo.out'},.2)
+    .from('#hph .d',{opacity:0,scale:.4,duration:.4,stagger:.06,ease:'back.out(2)'},.75)
+    .from('.hmeta div',{opacity:0,y:18,duration:.6,stagger:.08,clearProps:'transform,opacity'},'-=.3')
+    .from('.hbub',{opacity:0,y:10,scale:.9,duration:.45,transformOrigin:'16px 100%',ease:'back.out(1.6)'},'-=.25');
+  gsap.to('#himg',{yPercent:4,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:.6}});
   var cw=[["I'll call you.",'я позвоню'],["I'll be there.",'я приду'],["We'll see.",'посмотрим'],["It'll be fine.",'всё будет хорошо']],ci=0;
-  setInterval(function(){if(D.hidden)return;ci=(ci+1)%cw.length;gsap.to('.hbub',{opacity:0,y:-6,duration:.25,onComplete:function(){$('#cardw').textContent=cw[ci][0];$('#cardr').textContent=cw[ci][1];gsap.to('.hbub',{opacity:1,y:0,duration:.3})}})},2600);
-  $$('.hmeta b').forEach(function(el){var n=+el.textContent,o={v:0};gsap.to(o,{v:n,duration:1.4,delay:.7,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)}})});
-  $$('.rv').forEach(function(el){gsap.to(el,{opacity:1,y:0,duration:.7,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
+  setInterval(function(){if(D.hidden)return;ci=(ci+1)%cw.length;gsap.to('.hbub',{opacity:0,y:-6,duration:.25,ease:'power2.in',onComplete:function(){$('#cardw').textContent=cw[ci][0];$('#cardr').textContent=cw[ci][1];gsap.fromTo('.hbub',{y:8},{opacity:1,y:0,duration:.4,ease:'power3.out'})}})},2600);
+  $$('.hmeta b').forEach(function(el){var n=+el.textContent,o={v:0};gsap.to(o,{v:n,duration:1.4,delay:.9,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)}})});
+  var LATE=[];
+  /* section heads: words rise out of a mask, then lead and tag */
+  $$('.sec-h.rv').forEach(function(h){h.classList.remove('rv');[].forEach.call(h.children,function(c){if(c.tagName!=='H2')c.classList.add('rv')});
+    var h2=$('h2',h);if(!h2)return;splitWords(h2);var ws=$$('.wd>span',h2);
+    LATE.push([h2,gsap.from(ws,{yPercent:110,duration:.85,stagger:.06,ease:'power3.out',scrollTrigger:{trigger:h2,start:'top 88%',once:true},onComplete:function(){gsap.set(ws,{clearProps:'transform'})}})])});
+  /* everything else: batched reveal with a short stagger; class dropped after so hover transforms work */
+  ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:.8,ease:'power3.out',overwrite:true,stagger:{each:.08,onComplete:function(){var t=this.targets()[0];t.classList.remove('rv');gsap.set(t,{clearProps:'opacity,transform'})}}})}});
+  /* photos: wipe up + settle */
+  $$('.pclip').forEach(function(c){var im=$('img',c);LATE.push([c,gsap.timeline({scrollTrigger:{trigger:c,start:'top 85%',once:true}})
+    .fromTo(c,{clipPath:'inset(100% 0% 0% 0% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 18px)',duration:1.1,ease:'expo.out',clearProps:'clipPath'})
+    .fromTo(im,{scale:1.22},{scale:1,duration:1.4,ease:'expo.out',clearProps:'transform'},0)])});
+  /* page opened mid-way (anchor, reload): whatever is already above the fold is shown at once */
+  function lateReveal(){var vh=W.innerHeight;LATE.forEach(function(x){if(x[1].progress()<1&&x[0].getBoundingClientRect().top<vh*.85)x[1].progress(1)});
+    var pass=$$('.rv').filter(function(el){return el.getBoundingClientRect().top<vh*.9});if(pass.length)gsap.to(pass,{opacity:1,y:0,duration:.5,ease:'power2.out',overwrite:true,onComplete:function(){pass.forEach(function(t){t.classList.remove('rv');gsap.set(t,{clearProps:'opacity,transform'})})}})}
+  ScrollTrigger.addEventListener('refresh',lateReveal);setTimeout(lateReveal,60);
   gsap.from('#chat .bub',{opacity:0,y:18,scale:.96,duration:.45,stagger:.45,ease:'back.out(1.6)',scrollTrigger:{trigger:'#chat',start:'top 75%',once:true}});
   gsap.from('#stamp',{scale:2.6,opacity:0,rotation:-40,duration:.5,ease:'power4.in',scrollTrigger:{trigger:'#pass',start:'top 75%',once:true},onComplete:function(){gsap.fromTo('#pass .pp img',{x:-4},{x:0,duration:.3,ease:'elastic.out(1,.3)'})}});
   gsap.from('#ptiles .lbl',{y:40,opacity:0,duration:.55,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'#ptiles',start:'top 80%',once:true}});
@@ -1912,7 +2053,7 @@ function initG(){
   ScrollTrigger.create({trigger:'#qm',start:'top 75%',once:true,onEnter:function(){qShow(0);setTimeout(function(){qShow(1)},1600);setTimeout(function(){qShow(2)},3600)}});
   $$('.dtc .fl').forEach(function(el){ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:function(){flipLetter(el,.4)}})});
   ScrollTrigger.create({trigger:'#alt',start:'top 80%',once:true,onEnter:strikeWill});
-  gsap.to('#tl .ln',{scaleX:1,scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 75%',end:'bottom 60%',scrub:true}});
+  var tlE=$('#tl'),tps=$$('#tl .tp');gsap.to('#tl .ln',{scaleX:1,scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 75%',end:'bottom 60%',scrub:.5,onUpdate:function(st){var r=tlE.getBoundingClientRect(),hz=W.innerWidth>=1024,len=(hz?r.width:r.height)-12;tps.forEach(function(t){var q=t.getBoundingClientRect(),pos=hz?(q.left+23-r.left-6):(q.top+25-r.top-6);t.classList.toggle('hit',st.progress*len>=pos-2)});tlE.classList.toggle('done',st.progress>.985)}}});
   ScrollTrigger.create({trigger:'#ord',start:'top 70%',once:true,onEnter:ordPlay});
   if(AD){
     $$('#stats .num,#big3 .num').forEach(function(el){var n=+el.dataset.n,suf=el.dataset.suf||(/-/.test(el.textContent)?'-60':''),o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){gsap.to(o,{v:n,duration:1.4,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)+suf}})}})});
@@ -1934,6 +2075,7 @@ function finalStates(){s1Set(4);renderTable('full');harmShow(0);bufPlay();asmSho
   $$('.fl').forEach(function(el){el.textContent=el.dataset.b});$$('#alt .lf2').forEach(function(el){el.classList.add('gone')});var mo=$('#mon');if(mo)mo.classList.add('go');}
 swShow(0);
 nbsp(D.body);
+$$('.say').forEach(eqAdd);
 function boot(){initG();onScroll()}
 if(D.readyState==='complete'||W.gsap)boot();else W.addEventListener('DOMContentLoaded',function(){if(W.gsap)boot();else W.addEventListener('load',boot)});
 })();
